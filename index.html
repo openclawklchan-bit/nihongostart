@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nihongo Start</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #fcfbf7; 
+            background-image: radial-gradient(#dcd7c9 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #4a4a4a; 
+            margin: 0; 
+        }
+        nav { 
+            background: linear-gradient(to right, #8e5555, #3a5a40); 
+            padding: 1.5rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            color: #fffaf0;
+            border-bottom: 4px solid #d4a373;
+        }
+        nav a { margin: 0 15px; text-decoration: none; color: #fffaf0; font-weight: bold; }
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
+        .card { 
+            background: rgba(255, 255, 255, 0.95); 
+            border: 2px solid #d4a373;
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 6px 6px 0px rgba(212, 163, 115, 0.3);
+            cursor: pointer; 
+            transition: transform 0.3s ease; 
+            min-height: 400px; 
+            overflow-y: auto; 
+        }
+        .card:hover { transform: scale(1.02); }
+        .contact-section { margin-top: 50px; padding: 30px; border-top: 2px solid #d4a373; text-align: center; }
+        .progress-bar { background: #e0dcd3; height: 8px; border-radius: 4px; margin: 15px 0; overflow: hidden; }
+        .progress-fill { background: #8e5555; height: 100%; width: 25%; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #d4a373; padding: 10px; text-align: center; font-size: 1rem; }
+        th { background-color: #3a5a40; color: #fffaf0; }
+        .romaji { font-size: 0.75rem; color: #777; display: block; margin-top: 4px; }
+        .phrase-item { margin-bottom: 12px; border-bottom: 1px solid #dcd7c9; padding-bottom: 8px; font-size: 1rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div><strong>Nihongo Start 📖 日本語スタート</strong></div>
+    <div>
+        <a href="#">Home</a>
+        <a href="#lessons">Lessons</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Welcome to your Japanese journey</h1>
+    <section id="lessons">
+        <div class="grid">
+            <div class="card" id="hiragana-card" onclick="flipHiragana()">
+                <h3>Hiragana Basics</h3>
+                <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+                <div id="hiragana-content"><p>Click to view table.</p></div>
+            </div>
+            <div class="card" id="katakana-card" onclick="flipKatakana()">
+                <h3>Katakana</h3>
+                <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                <div id="katakana-content"><p>Click to view table.</p></div>
+            </div>
+            <div class="card" id="greetings-card" onclick="flipGreetings()">
+                <h3>Greetings</h3>
+                <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                <div id="greetings-content"><p>Click to view 20 basic phrases.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Contact</h2>
+        <p><strong>Ts. Chan Khung Leong</strong></p>
+        <p>Japanese Language Lecturer</p>
+        <p>Phone: +6016-7156708</p>
+    </section>
+</div>
+
+<script>
+    const phrases = [
+        {jp: "こんにちは", en: "Konnichiwa (Hello)"}, {jp: "おはようございます", en: "Ohayou gozaimasu (Good morning)"},
+        {jp: "こんばんは", en: "Konbanwa (Good evening)"}, {jp: "おやすみなさい", en: "Oyasuminasai (Good night)"},
+        {jp: "ありがとうございます", en: "Arigatou gozaimasu (Thank you)"}, {jp: "すみません", en: "Sumimasen (Excuse me/Sorry)"},
+        {jp: "はい", en: "Hai (Yes)"}, {jp: "いいえ", en: "Iie (No)"},
+        {jp: "はじめまして", en: "Hajimemashite (Nice to meet you)"}, {jp: "お元気ですか？", en: "Ogenki desu ka? (How are you?)"},
+        {jp: "元気です", en: "Genki desu (I'm fine)"}, {jp: "さようなら", en: "Sayounara (Goodbye)"},
+        {jp: "また明日", en: "Mata ashita (See you tomorrow)"}, {jp: "お先に失礼します", en: "Osaki ni shitsurei shimasu (Excuse me for leaving first)"},
+        {jp: "お疲れ様でした", en: "Otsukaresama deshita (Good work)"}, {jp: "いただきます", en: "Itadakimasu (Let's eat)"},
+        {jp: "ごちそうさまでした", en: "Gochisousama deshita (Thank you for the meal)"}, {jp: "いってきます", en: "Ittekimasu (I'm leaving)"},
+        {jp: "いってらっしゃい", en: "Itterasshai (Have a safe trip)"}, {jp: "ただいま", en: "Tadaima (I'm home)"}
+    ];
+
+    let hFlipped = false; let kFlipped = false; let gFlipped = false;
+
+    function flipHiragana() {
+        const content = document.getElementById('hiragana-content');
+        hFlipped = !hFlipped;
+        content.innerHTML = hFlipped ? `<table><tr><th></th><th>-a</th><th>-i</th><th>-u</th><th>-e</th><th>-o</th></tr><tr><td>A</td><td>あ<span class="romaji">a</span></td><td>い<span class="romaji">i</span></td><td>う<span class="romaji">u</span></td><td>え<span class="romaji">e</span></td><td>お<span class="romaji">o</span></td></tr><tr><td>K</td><td>か<span class="romaji">ka</span></td><td>き<span class="romaji">ki</span></td><td>く<span class="romaji">ku</span></td><td>け<span class="romaji">ke</span></td><td>こ<span class="romaji">ko</span></td></tr><tr><td>S</td><td>さ<span class="romaji">sa</span></td><td>し<span class="romaji">shi</span></td><td>す<span class="romaji">su</span></td><td>せ<span class="romaji">se</span></td><td>そ<span class="romaji">so</span></td></tr><tr><td>T</td><td>た<span class="romaji">ta</span></td><td>ち<span class="romaji">chi</span></td><td>つ<span class="romaji">tsu</span></td><td>て<span class="romaji">te</span></td><td>と<span class="romaji">to</span></td></tr><tr><td>N</td><td>な<span class="romaji">na</span></td><td>に<span class="romaji">ni</span></td><td>ぬ<span class="romaji">nu</span></td><td>ね<span class="romaji">ne</span></td><td>の<span class="romaji">no</span></td></tr><tr><td>H</td><td>は<span class="romaji">ha</span></td><td>ひ<span class="romaji">hi</span></td><td>ふ<span class="romaji">fu</span></td><td>へ<span class="romaji">he</span></td><td>ほ<span class="romaji">ho</span></td></tr><tr><td>M</td><td>ま<span class="romaji">ma</span></td><td>み<span class="romaji">mi</span></td><td>む<span class="romaji">mu</span></td><td>め<span class="romaji">me</span></td><td>も<span class="romaji">mo</span></td></tr><tr><td>Y</td><td>や<span class="romaji">ya</span></td><td>-</td><td>ゆ<span class="romaji">yu</span></td><td>-</td><td>よ<span class="romaji">yo</span></td></tr><tr><td>R</td><td>ら<span class="romaji">ra</span></td><td>り<span class="romaji">ri</span></td><td>る<span class="romaji">ru</span></td><td>れ<span class="romaji">re</span></td><td>ろ<span class="romaji">ro</span></td></tr><tr><td>W</td><td>わ<span class="romaji">wa</span></td><td>-</td><td>-</td><td>-</td><td>を<span class="romaji">wo</span></td></tr><tr><td>N</td><td>ん<span class="romaji">n</span></td><td>-</td><td>-</td><td>-</td><td>-</td></tr></table><p style="text-align:center; font-weight:bold; margin-top:10px;">(Click to return)</p>` : `<p>Click to view table.</p>`;
+    }
+
+    function flipKatakana() {
+        const content = document.getElementById('katakana-content');
+        kFlipped = !kFlipped;
+        content.innerHTML = kFlipped ? `<table><tr><th></th><th>-a</th><th>-i</th><th>-u</th><th>-e</th><th>-o</th></tr><tr><td>A</td><td>ア<span class="romaji">a</span></td><td>イ<span class="romaji">i</span></td><td>ウ<span class="romaji">u</span></td><td>エ<span class="romaji">e</span></td><td>オ<span class="romaji">o</span></td></tr><tr><td>K</td><td>カ<span class="romaji">ka</span></td><td>キ<span class="romaji">ki</span></td><td>ク<span class="romaji">ku</span></td><td>ケ<span class="romaji">ke</span></td><td>コ<span class="romaji">ko</span></td></tr><tr><td>S</td><td>サ<span class="romaji">sa</span></td><td>シ<span class="romaji">shi</span></td><td>ス<span class="romaji">su</span></td><td>セ<span class="romaji">se</span></td><td>ソ<span class="romaji">so</span></td></tr><tr><td>T</td><td>タ<span class="romaji">ta</span></td><td>チ<span class="romaji">chi</span></td><td>ツ<span class="romaji">tsu</span></td><td>テ<span class="romaji">te</span></td><td>ト<span class="romaji">to</span></td></tr><tr><td>N</td><td>ナ<span class="romaji">na</span></td><td>ニ<span class="romaji">ni</span></td><td>ヌ<span class="romaji">nu</span></td><td>ネ<span class="romaji">ne</span></td><td>ノ<span class="romaji">no</span></td></tr><tr><td>H</td><td>ハ<span class="romaji">ha</span></td><td>ヒ<span class="romaji">hi</span></td><td>フ<span class="romaji">fu</span></td><td>ヘ<span class="romaji">he</span></td><td>ホ<span class="romaji">ho</span></td></tr><tr><td>M</td><td>マ<span class="romaji">ma</span></td><td>ミ<span class="romaji">mi</span></td><td>ム<span class="romaji">mu</span></td><td>メ<span class="romaji">me</span></td><td>モ<span class="romaji">mo</span></td></tr><tr><td>Y</td><td>ヤ<span class="romaji">ya</span></td><td>-</td><td>ユ<span class="romaji">yu</span></td><td>-</td><td>ヨ<span class="romaji">yo</span></td></tr><tr><td>R</td><td>ラ<span class="romaji">ra</span></td><td>リ<span class="romaji">ri</span></td><td>ル<span class="romaji">ru</span></td><td>レ<span class="romaji">re</span></td><td>ロ<span class="romaji">ro</span></td></tr><tr><td>W</td><td>ワ<span class="romaji">wa</span></td><td>-</td><td>-</td><td>-</td><td>ヲ<span class="romaji">wo</span></td></tr><tr><td>N</td><td>ン<span class="romaji">n</span></td><td>-</td><td>-</td><td>-</td><td>-</td></tr></table><p style="text-align:center; font-weight:bold; margin-top:10px;">(Click to return)</p>` : `<p>Click to view table.</p>`;
+    }
+
+    function flipGreetings() {
+        const content = document.getElementById('greetings-content');
+        gFlipped = !gFlipped;
+        content.innerHTML = gFlipped ? phrases.map(p => `<div class="phrase-item"><strong>${p.jp}</strong><br>${p.en}</div>`).join('') + `<p style="text-align:center; font-weight:bold; margin-top:10px;">(Click to return)</p>` : `<p>Click to view 20 basic phrases.</p>`;
+    }
+</script>
+
+</body>
+</html>
